@@ -1,0 +1,78 @@
+/* Estilos generales (se mantienen iguales) */
+/* ... (los mismos estilos generales que antes) ... */
+
+/* Nuevos estilos para el input */
+.input-container {
+    background-color: #f8f9fa;
+    padding: 20px;
+    border-radius: 8px;
+    margin: 20px 0;
+    text-align: center;
+}
+
+#answer-input {
+    width: 100%;
+    max-width: 400px;
+    padding: 12px 15px;
+    font-size: 1.1rem;
+    border: 2px solid #bdc3c7;
+    border-radius: 8px;
+    margin: 10px 0;
+    transition: border-color 0.3s;
+}
+
+#answer-input:focus {
+    border-color: #3498db;
+    outline: none;
+}
+
+/* Estilos para el feedback */
+.feedback {
+    text-align: center;
+    margin-top: 20px;
+    min-height: 100px;
+}
+
+.correct-answer {
+    color: #2ecc71;
+    font-weight: bold;
+}
+
+.wrong-answer {
+    color: #e74c3c;
+    font-weight: bold;
+}
+
+/* ESTILOS PARA EL INPUT (Manteniendo la decoración original) */
+.input-translate {
+    background-color: #f8f9fa;
+    padding: 25px;
+    border-radius: 10px;
+    text-align: center;
+    margin: 20px 0;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+}
+
+.input-translate .language-label {
+    color: #7f8c8d;
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+}
+
+#answer-input {
+    width: 80%;
+    padding: 12px;
+    font-size: 1.1rem;
+    border: 2px solid #bdc3c7;
+    border-radius: 8px;
+    margin: 10px auto;
+    display: block;
+    transition: all 0.3s;
+}
+
+#answer-input:focus {
+    border-color: #3498db;
+    box-shadow: 0 0 8px rgba(52, 152, 219, 0.5);
+    outline: none;
+}
+/* El resto de estilos se mantienen igual */

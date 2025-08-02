@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aprende Inglés Jugando</title>
+    <style>
+        /* Estilos generales */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            color: #333;
+            background-color: #f0f2f5;
+        }
+
+        header {
+            background-color: #3498db;
+            color: white;
+            padding: 1rem 0;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 2rem;
+        }
+
+        .menu {
+            list-style-type: none;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            background-color: #2980b9;
+            margin: 15px 0 0;
+        }
+
+        .menu li {
+            margin: 0;
+        }
+
+        .menu a {
+            color: white;
+            text-decoration: none;
+            padding: 12px 20px;
+            display: block;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .menu a:hover {
+            background-color: #1abc9c;
+        }
+
+        main {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: white;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+        }
+
+        .section {
+            display: none;
+            padding: 20px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Estilos de la sección de inicio */
+        .start-game {
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .start-button {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: #2ecc71;
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .start-button:hover {
+            background-color: #27ae60;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 8px rgba(0,0,0,0.15);
+        }
+
+        .game-instructions {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 30px;
+            border-left: 4px solid #3498db;
+        }
+
+        .game-instructions h3 {
+            color: #3498db;
+            margin-top: 0;
+        }
+
+        .game-instructions ol {
+            padding-left: 20px;
+        }
+
+        /* Estilos del juego */
+        .game-header {
+            margin-bottom: 20px;
+        }
+
+        .game-stats {
+            display: flex;
+            justify-content: space-around;
+            background-color: #ecf0f1;
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-label {
+            display: block;
+            font-size: 0.9rem;
+            color: #7f8c8d;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .game-area {
+            margin-top: 30px;
+        }
+
+        .word-card {
+            background-color: #3498db;
+            color: white;
+            padding: 30px;
+            border-radius: 8px;
+            text-align: center;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .language-label {
+            margin: 0;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .word-card h2 {
+            margin: 10px 0 0;
+            font-size: 2rem;
+        }
+
+        .input-container {
+            background-color: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            margin: 20px 0;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+        }
+
+        .input-container .language-label {
+            color: #7f8c8d;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+
+        #answer-input {
+            width: 80%;
+            padding: 12px;
+            font-size: 1.1rem;
+            border: 2px solid #bdc3c7;
+            border-radius: 8px;
+            margin: 10px auto;
+            display: block;
+            transition: all 0.3s;
+        }
+
+        #answer-input:focus {
+            border-color: #3498db;
+            box-shadow: 0 0 8px rgba(52, 152, 219, 0.5);
+            outline: none;
+        }
+
+        .feedback {
+            text-align: center;
+            margin-top: 20px;
+            min-height: 100px;
+        }
+
+        #result-message {
+            font-size: 1.2rem;
+            min-height: 30px;
+            margin: 15px 0;
+            font-weight: bold;
+        }
+
+        .correct-answer {
+            color: #2ecc71;
+        }
+
+        .wrong-answer {
+            color: #e74c3c;
+        }
+
+        .action-button {
+            padding: 12px 25px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .action-button:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        /* Estilos de la tabla de vocabulario */
+        .search-box {
+            margin-bottom: 20px;
+            display: flex;
+        }
+
+        #search-word {
+            flex: 1;
+            padding: 10px;
+            border: 2px solid #bdc3c7;
+            border-radius: 8px 0 0 8px;
+            font-size: 1rem;
+        }
+
+        #search-btn {
+            padding: 10px 20px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 0 8px 8px 0;
+            cursor: pointer;
+        }
+
+        .vocabulary-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .vocabulary-table th, .vocabulary-table td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+
+        .vocabulary-table th {
+            background-color: #3498db;
+            color: white;
+        }
+
+        .vocabulary-table tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        .vocabulary-table tr:hover {
+            background-color: #e8f4fc;
+        }
+
+        /* Responsive design */
+        @media (max-width: 600px) {
+            .menu {
+                flex-direction: column;
+            }
+            
+            .menu li {
+                margin: 0;
+            }
+            
+            .game-stats {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .word-card h2 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Aprende Inglés Jugando</h1>
+        <nav>
+            <ul class="menu">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#juego">Jugar</a></li>
+                <li><a href="#vocabulario">Vocabulario</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="inicio" class="section active">
+            <h2>¡Practica tu inglés!</h2>
+            <p>Escribe la traducción correcta de cada palabra española al inglés.</p>
+            <div class="start-game">
+                <a href="#juego" class="start-button">Comenzar a Jugar</a>
+            </div>
+            <div class="game-instructions">
+                <h3>¿Cómo jugar?</h3>
+                <ol>
+                    <li>Se te mostrará una palabra en español</li>
+                    <li>Escribe la traducción correcta al inglés</li>
+                    <li>Presiona "Comprobar" para verificar tu respuesta</li>
+                    <li>Gana puntos por cada respuesta correcta</li>
+                    <li>Sube de nivel cada 5 respuestas correctas</li>
+                </ol>
+            </div>
+        </section>
+
+        <section id="juego" class="section">
+            <div class="game-header">
+                <div class="game-stats">
+                    <div class="stat">
+                        <span class="stat-label">Puntuación:</span>
+                        <span id="score" class="stat-value">0</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Nivel:</span>
+                        <span id="level" class="stat-value">1</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Aciertos:</span>
+                        <span id="correct" class="stat-value">0</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="game-area">
+                <div class="word-card">
+                    <p class="language-label">ESPAÑOL</p>
+                    <h2 id="spanish-word">Cargando...</h2>
+                </div>
+                
+                <div class="input-container">
+                    <p class="language-label">INGLÉS</p>
+                    <input type="text" id="answer-input" placeholder="Escribe la traducción..." autocomplete="off">
+                    <button id="check-btn" class="action-button">Comprobar</button>
+                </div>
+                
+                <div class="feedback">
+                    <p id="result-message"></p>
+                    <button id="next-btn" class="action-button">Siguiente Palabra</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="vocabulario" class="section">
+            <h2>Diccionario de Vocabulario</h2>
+            <div class="search-box">
+                <input type="text" id="search-word" placeholder="Buscar palabra...">
+                <button id="search-btn">Buscar</button>
+            </div>
+            <table class="vocabulary-table">
+                <thead>
+                    <tr>
+                        <th>Español</th>
+                        <th>Inglés</th>
+                    </tr>
+                </thead>
+                <tbody id="vocabulary-list">
+                    <!-- El vocabulario se cargará con JavaScript -->
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 by Geanella </p>
+    </footer>
+
+    <script>
+        // Vocabulario ampliado para el juego
+        const vocabulary = [
+            { spanish: "hola", english: "hello" },
+            { spanish: "adiós", english: "goodbye" },
+            { spanish: "gracias", english: "thank you" },
+            { spanish: "por favor", english: "please" },
+            { spanish: "agua", english: "water" },
+            { spanish: "comida", english: "food" },
+            { spanish: "casa", english: "house" },
+            { spanish: "perro", english: "dog" },
+            { spanish: "gato", english: "cat" },
+            { spanish: "libro", english: "book" },
+            { spanish: "escuela", english: "school" },
+            { spanish: "maestro", english: "teacher" },
+            { spanish: "estudiante", english: "student" },
+            { spanish: "feliz", english: "happy" },
+            { spanish: "triste", english: "sad" },
+            { spanish: "grande", english: "big" },
+            { spanish: "pequeño", english: "small" },
+            { spanish: "rojo", english: "red" },
+            { spanish: "azul", english: "blue" },
+            { spanish: "verde", english: "green" },
+            { spanish: "hombre", english: "man" },
+            { spanish: "mujer", english: "woman" },
+            { spanish: "niño", english: "child" },
+            { spanish: "ciudad", english: "city" },
+            { spanish: "país", english: "country" },
+            { spanish: "tiempo", english: "time" },
+            { spanish: "día", english: "day" },
+            { spanish: "noche", english: "night" },
+            { spanish: "semana", english: "week" },
+            { spanish: "mes", english: "month" }
+        ];
+
+        // Variables del juego
+        let currentWordIndex = 0;
+        let score = 0;
+        let level = 1;
+        let correctAnswers = 0;
+        let correctAnswer = "";
+        let gameStarted = false;
+
+        // Elementos del DOM
+        const sections = document.querySelectorAll('.section');
+        const menuLinks = document.querySelectorAll('.menu a');
+        const spanishWordElement = document.getElementById('spanish-word');
+        const answerInput = document.getElementById('answer-input');
+        const checkButton = document.getElementById('check-btn');
+        const nextButton = document.getElementById('next-btn');
+        const scoreElement = document.getElementById('score');
+        const levelElement = document.getElementById('level');
+        const correctElement = document.getElementById('correct');
+        const resultMessage = document.getElementById('result-message');
+        const vocabularyList = document.getElementById('vocabulary-list');
+        const searchInput = document.getElementById('search-word');
+        const searchButton = document.getElementById('search-btn');
+        const startButton = document.querySelector('.start-button');
+
+        // Inicializar el juego
+        function initGame() {
+            // Cargar vocabulario en la tabla
+            renderVocabularyTable(vocabulary);
+            
+            // Configurar eventos
+            setupEventListeners();
+            
+            // Si entramos directamente a la sección de juego, comenzar
+            if (window.location.hash === '#juego') {
+                startGame();
+            }
+        }
+
+        // Configurar event listeners
+        function setupEventListeners() {
+            // Navegación del menú
+            menuLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const targetId = link.getAttribute('href').substring(1);
+                    showSection(targetId);
+                    
+                    // Si es la sección del juego, iniciar el juego
+                    if (targetId === 'juego' && !gameStarted) {
+                        startGame();
+                    }
+                });
+            });
+            
+            // Botón de comprobar respuesta
+            checkButton.addEventListener('click', checkAnswer);
+            
+            // Permitir comprobar con Enter
+            answerInput.addEventListener('keyup', (e) => {
+                if (e.key === 'Enter') checkAnswer();
+            });
+            
+            // Botón de siguiente palabra
+            nextButton.addEventListener('click', startNewRound);
+            
+            // Botón de comenzar juego
+            if (startButton) {
+                startButton.addEventListener('click', (e) => {
+                    showSection('juego');
+                    startGame();
+                });
+            }
+            
+            // Búsqueda en el vocabulario
+            searchButton.addEventListener('click', searchVocabulary);
+            searchInput.addEventListener('keyup', (e) => {
+                if (e.key === 'Enter') searchVocabulary();
+            });
+        }
+
+        // Mostrar sección específica
+        function showSection(sectionId) {
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById(sectionId).classList.add('active');
+        }
+
+        // Iniciar el juego
+        function startGame() {
+            gameStarted = true;
+            score = 0;
+            level = 1;
+            correctAnswers = 0;
+            updateStats();
+            startNewRound();
+        }
+
+        // Iniciar una nueva ronda del juego
+        function startNewRound() {
+            // Seleccionar una palabra aleatoria que no sea la anterior
+            let newIndex;
+            do {
+                newIndex = Math.floor(Math.random() * vocabulary.length);
+            } while (newIndex === currentWordIndex && vocabulary.length > 1);
+            
+            currentWordIndex = newIndex;
+            const currentWord = vocabulary[currentWordIndex];
+            
+            // Mostrar la palabra en español
+            spanishWordElement.textContent = currentWord.spanish;
+            correctAnswer = currentWord.english.toLowerCase(); // Normalizar a minúsculas
+            
+            // Reiniciar el input y mensajes
+            answerInput.value = "";
+            answerInput.focus();
+            resultMessage.textContent = "";
+            resultMessage.className = "";
+            
+            // Mostrar/ocultar botones
+            checkButton.style.display = 'inline-block';
+            nextButton.style.display = 'none';
+        }
+
+        // Verificar la respuesta del usuario
+        function checkAnswer() {
+            const userAnswer = answerInput.value.trim().toLowerCase();
+            
+            if (!userAnswer) {
+                resultMessage.textContent = "Por favor escribe una respuesta";
+                resultMessage.className = "wrong-answer";
+                return;
+            }
+            
+            // Deshabilitar el botón de comprobar
+            checkButton.style.display = 'none';
+            
+            // Mostrar el botón de siguiente
+            nextButton.style.display = 'inline-block';
+            
+            // Verificar la respuesta
+            if (userAnswer === correctAnswer) {
+                resultMessage.textContent = "¡Correcto! 🎉";
+                resultMessage.className = "correct-answer";
+                score += 10 * level;
+                correctAnswers++;
+                
+                // Subir de nivel cada 5 respuestas correctas
+                if (correctAnswers % 5 === 0) {
+                    level++;
+                }
+            } else {
+                resultMessage.innerHTML = `Incorrecto. La respuesta correcta es: <strong>${correctAnswer}</strong>`;
+                resultMessage.className = "wrong-answer";
+            }
+            
+            // Actualizar estadísticas
+            updateStats();
+        }
+
+        // Actualizar las estadísticas mostradas
+        function updateStats() {
+            scoreElement.textContent = score;
+            levelElement.textContent = level;
+            correctElement.textContent = correctAnswers;
+        }
+
+        // Renderizar la tabla de vocabulario
+        function renderVocabularyTable(words) {
+            vocabularyList.innerHTML = "";
+            words.forEach(word => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${word.spanish}</td>
+                    <td>${word.english}</td>
+                `;
+                vocabularyList.appendChild(row);
+            });
+        }
+
+        // Buscar en el vocabulario
+        function searchVocabulary() {
+            const searchTerm = searchInput.value.toLowerCase();
+            if (searchTerm.trim() === "") {
+                renderVocabularyTable(vocabulary);
+                return;
+            }
+            
+            const filtered = vocabulary.filter(word => 
+                word.spanish.includes(searchTerm) || 
+                word.english.includes(searchTerm)
+            );
+            
+            renderVocabularyTable(filtered);
+        }
+
+        // Inicializar el juego cuando se cargue la página
+        document.addEventListener('DOMContentLoaded', initGame);
+    </script>
+</body>
+</html>
